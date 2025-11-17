@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <title>Introduction to Isogeny-Based Cryptography</title>
+    
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36CFC9',
+                        accent: '#722ED1',
+                        dark: '#1D2129',
+                        light: '#F2F3F5'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-balance {
+                text-wrap: balance;
+            }
+            .transition-lang {
+                transition: opacity 0.3s ease, transform 0.3s ease;
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-light font-sans text-dark">
+    <!-- 语言切换按钮 -->
+    <button id="langButton" class="fixed top-6 right-6 bg-primary text-white px-4 py-2 rounded-lg shadow-lg hover:bg-primary/90 transition-all z-50 flex items-center">
+        <i class="fa fa-language mr-2"></i>
+        <span id="langText">中文</span>
+    </button>
+
+    <header class="bg-gradient-to-r from-primary to-accent text-white text-center py-12 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-0 left-0 w-full h-full bg-[url('https://picsum.photos/id/180/1200/400')] bg-cover bg-center"></div>
+        </div>
+        <div class="container mx-auto relative z-10">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 transition-lang" data-lang="title">Abel Varieties(Updating)</h1>
+           
+        </div>
+    </header>
+    
+    <main class="container mx-auto p-6 md:p-10">
+        <!-- 概述部分 -->
+        <section class="mb-12 bg-white rounded-xl shadow-lg p-8 card-hover">
+            <h2 class="text-3xl font-bold text-primary mb-6 transition-lang" data-lang="intro-title">Abel Varieties</h2>
+            <p class="text-gray-700 leading-relaxed text-balance transition-lang" data-lang="intro-content">
+       Recently, the focus of research in isogeny-based cryptography has largely moved to abelian varieties, and techniques related to Abelian varieties have become a hot issue in isogeny-based cryptography.
+            </p> 
+        </section>
+        
+        <!-- 高维同源问题部分 -->
+        <section class="mb-12 bg-white rounded-xl shadow-lg p-8 card-hover">
+            <h2 class="text-3xl font-bold text-primary mb-6 transition-lang" data-lang="high-title">High-dimensional Isogeny-based Cryptography</h2>
+            <ol class="list-decimal list-inside text-gray-700 leading-relaxed space-y-6">
+                <li class="mb-2 transition-lang" data-lang="high1-item"> 
+                    <strong class="text-xl text-accent">CDS-Hash Function（2020）</strong>
+                    <p>Wouter Castryck, Thomas Decru, and Benjamin Smith proposed a new hash function constructed using two-dimensional Abelian varieties.</p>
+                    <p class="mt-2">
+                        <a href="g2.pdf" class="text-primary hover:underline inline-flex items-center">
+                            <i class="fa fa-file-pdf-o mr-2"></i>
+                           Hash Functions From Superspecial Genus-2 Curves Using Richelot Isogenies
+                        </a>
+                    </p>
+                </li>
+                
+                <li class="mb-2 transition-lang" data-lang="high2-item">
+                    <strong class="text-xl text-accent">Two-dimensional SIDH(2019)</strong>
+                    <p>E. V. Flynn and YanBo Ti proposed two-dimensional SIDH.</p>
+                    <p class="mt-2">
+                        <a href="g1.pdf" class="text-primary hover:underline inline-flex items-center">
+                            <i class="fa fa-file-pdf-o mr-2"></i>
+                            Genus Two Isogeny Cryptography
+                        </a>
+                    </p>
+                </li> 
+                
+                <li class="mb-2 transition-lang" data-lang="high3-item">
+                    <strong class="text-xl text-accent">MIKE（2025）</strong>
+                    <p>Damien Robert derived new abelian varieties by leveraging the action of finitely presented torsion-free modules (rank 2) on supersingular elliptic curves (whereas actions of finitely presented projective modules are required for general abelian varieties). This action eliminates the need to transmit image points and, due to its module-based (rather than ideal-based) nature, resists Kuperberg's quantum attacks. Based on this, he constructed the module action-based key exchange protocol MIKE.
+</p>
+                    <p class="mt-2">
+                        <a href="ModuleAction.pdf" class="text-primary hover:underline inline-flex items-center">
+                            <i class="fa fa-file-pdf-o mr-2"></i>
+                              The Module Action For Isogeny Based Cryptography
+                        </a>
+                    </p>
+                </li> 
+            </ol> 
+        </section>  
+        
+        <!-- Abel簇问题部分 --> 
+        <section class="mb-12 bg-white rounded-xl shadow-lg p-8 card-hover">
+            <h2 class="text-3xl font-bold text-primary mb-6 transition-lang" data-lang="abel-title">Mathematical Problems and Algorithms Related to Cryptography on Abelian Varieties</h2>
+            <ol class="list-decimal list-inside text-gray-700 leading-relaxed space-y-6">
+                <li class="mb-2 transition-lang" data-lang="abel1-item"> 
+                    <strong class="text-xl text-accent">Determine Whether the Image Curve of a High-dimensional Isogeny is a Product of Elliptic Curves(2024)</strong>
+                    <p> Maria Corte-Real Santos, Craig Costello and Sam Frengley presented an algorithm for determining whether a high - dimensional isogeny image curve is a product of elliptic curves or the Jacobian of a hyperelliptic curve.
+  </p>
+                    <p class="mt-2">
+                        <a href="detection.pdf" class="text-primary hover:underline inline-flex items-center">
+                            <i class="fa fa-file-pdf-o mr-2"></i>
+                           An Algorithm for Efficient Detection
+                    of (N,N)-Splittings and Its Application
+                    to the Isogeny Problem in Dimension 2
+                        </a>
+                    </p>
+                </li> 
+                <li class="mb-2 transition-lang" data-lang="abel2-item"> 
+                    <strong class="text-xl text-accent">KLPT\\(^2\\) (2025)</strong>
+                    <p> Wouter Castryck, Thomas Decru, Peter Kutas, Abel Laval, Christophe Petit, and Yan Bo Ti proposed a two-dimensional KLPT algorithm, which obtains a method for finding equivalent ideals by computing matrices in high-dimension.
+  </p>
+                    
+                    <p class="mt-2">
+                        <a href="KLPT.pdf" class="text-primary hover:underline inline-flex items-center">
+                            <i class="fa fa-file-pdf-o mr-2"></i>
+                          KLPT\\(^2\\):Algebraic Path-finding in Dimension Two and Applications                  
+                        </a>
+                    </p>
+                </li> 
+            </ol> 
+        </section>
+        
+        <!-- 同源图问题的等价部分 -->
+        <section class="mb-12 bg-white rounded-xl shadow-lg p-8 card-hover">
+            <h2 class="text-3xl font-bold text-primary mb-6 transition-lang" data-lang="graph-title">Isogeny Graph of Abelian Varieties</h2> 
+            <ol class="list-decimal list-inside text-gray-700 leading-relaxed space-y-6">
+                <li class="mb-2 transition-lang" data-lang="graph1">
+                    <strong class="text-xl text-accent">Richelot Isogeny Graph(2020)</strong>
+                    <p>Toshiyuki Katsura and Katsuyuki Takashima presented Richelot isogeny graph. They determined whether the image curve of a (2,2)-isogeny was a product of elliptic curves or the Jacobian of a hyperelliptic curve by checking whether the reduced automorphism group contained a long-order 2 element, and gave the number of spliting isogenies.</p>
+                    <p class="mt-2">
+                        <a href="Richelot.pdf" class="text-primary hover:underline inline-flex items-center">
+                            <i class="fa fa-file-pdf-o mr-2"></i>
+                            Counting Richelot Isogenies Between Superspecial Abelian Surfaces
+                        </a> 
+                    </p>
+                </li>
+                
+                <li class="mb-2 transition-lang" data-lang="graph2">
+                    <strong class="text-xl text-accent">High-dimensional Isogeny Graph (2021)</strong>
+                    <p>Bruce W. Joran and Yevgeny Zaytman provided the definition of high-dimensional isogeny graphs. They proved that high-dimensional isogeny graphs are connected by strong approximation, though the isogeny graphs are not necessarily Ramanujan graphs.</p>
+                    <p class="mt-2">
+                        <a href="Richelot1.pdf" class="text-primary hover:underline inline-flex items-center">
+                            <i class="fa fa-file-pdf-o mr-2"></i>
+                            Isogeny Graphs of Superspecial Abelian Varieties and Brandt Matrices     
+                        </a> 
+                    </p>
+                </li>
+                
+                <li class="mb-2 transition-lang" data-lang="graph3">
+                    <strong class="text-xl text-accent">Specific Classification of Richelot Isogeny Graphs (2021)</strong>
+                    <p>Enric Florit and Benjamin Smith proposed a classification of the types of image curves obtained from different (2, 2)-isogenies by the action of the automorphism group on the kernel of (2, 2)-isogenies.</p>
+                    <p class="mt-2">
+                        <a href="FS1.pdf" class="text-primary hover:underline inline-flex items-center">
+                            <i class="fa fa-file-pdf-o mr-2"></i>
+                          Automorphisms and Isogeny Graphs of Abelian Varieties, with Applications to the Superspecial Richelot Isogeny Graph
+                        </a> 
+                    </p>
+                     <p class="mt-2">
+                        <a href="FS2.pdf" class="text-primary hover:underline inline-flex items-center">
+                            <i class="fa fa-file-pdf-o mr-2"></i>
+                          An Atlas of the Richelot Isogeny Graph
+                        </a> 
+                    </p>
+                </li>
+                
+                <li class="mb-2 transition-lang" data-lang="graph4">
+                    <strong class="text-xl text-accent">Lopps and Neighborhoods of High-Dimensional Isogeny Graphs (2025)</strong>
+                    <p>Zheng Xu, Yi Ouyang, and Zijian Zhou gave the number of loops and adjacent edges for abelian varieties of the product type of supersingular elliptic curves, one of which is defined over \\(\mathbb{F}_p\\).</p>
+                    <p class="mt-2">
+                        <a href="Xu1.pdf" class="text-primary hover:underline inline-flex items-center">
+                            <i class="fa fa-file-pdf-o mr-2"></i>
+                           Neighborhood of Vertices in the Isogeny Graph of Principally Polarized Superspecial Abelian Surfaces
+                        </a> 
+                    </p>
+                </li>
+            </ol>
+        </section>
+    </main>
+    
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-6 md:px-10">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-xl font-bold mb-4 transition-lang" data-lang="footer-title">Introduction to Isogeny Hard Problems</h3>
+                    <p class="text-gray-400 max-w-md transition-lang" data-lang="footer-desc">
+                        This page introduces the core hard problems, attack methods, and research progress in supersingular elliptic curve isogeny cryptography, aiming to provide references for researchers in related fields.
+                    </p>
+                </div>
+                
+               
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500 transition-lang" data-lang="copyright">
+                Copyright &copy; 2025 Introduction to Hard Problems Development
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 翻译数据（中英文对照）
+        const translations = {
+            'zh-CN': {
+                'title': 'Abel簇(仍在更新)',
+                'intro-title': 'Abel簇',
+                'intro-content': '目前同源密码的研究大部分转移到Abel簇上, Abel簇上的技术成为了同源密码的热点问题.',
+                'high-title': '高维同源密码',
+  'high1-item': `
+    <strong="text-xl text-accent">CDS-Hash 函数（2020年）</strong>：  Wouter Castryck, Thomas Decru and Benjamin Smith 提出了利用二维Abel 簇构造新的Hash 函数.
+    <p class="mt-2">
+      <a href="g2.pdf" class="text-primary hover:underline inline-flex items-center">
+        Hash Functions From Superspecial Genus-2 &nbsp Curves Using Richelot Isogenies
+      </a>
+    </p>
+  `,
+
+  'high2-item': `
+    <strong="text-xl text-accent">二维SIDH（2019年）</strong>： E.V.Flynn and YanBo Ti 提出了二维上的SIDH.
+    <p class="mt-2">
+      <a href="g1.pdf" class="text-primary hover:underline inline-flex items-center">
+        Genus Two Isogeny Cryptography
+      </a>
+    </p>
+  `,
+
+  'high3-item': `
+    <strong="text-xl text-accent">MIKE（2025年）</strong>：Damien Robert 通过有限表出无挠模(秩2)在超奇异椭圆曲线上的作用(一般Abel簇上需要有限表出投射模的作用), 得到新的Abel簇, 这个作用无需传输像点, 且因为是模作用而不是理想作用可以抵抗Kuperberg的量子攻击. 由此构造基于模作用的密钥交换MIKE.
+    <p class="mt-2">
+      <a href="ModuleAction.pdf" class="text-primary hover:underline inline-flex items-center">
+        The Module Action For Isogeny Based Cryptography
+      </a>
+    </p>
+  `,
+
+  'abel-title':'Abel簇上和密码相关的数学问题和算法',
+
+  'abel1-item': `
+    <strong="text-xl text-accent">判断高维同源像曲线是否是椭圆曲线的乘积（2024 年）</strong>： Maria Corte-Real Santos, Craig Costello and Sam Frengley 给出了判断高维同源像曲线是椭圆曲线乘积还是超椭圆曲线的Jacobian的算法
+    <p class="mt-2">
+      <a href="detection.pdf" class="text-primary hover:underline inline-flex items-center">
+        An Algorithm for Efficient Detection of (N,N)-Splittings and Its Application to the Isogeny Problem in Dimension 2
+      </a>
+    </p>
+  `,
+
+  'abel2-item': `
+    <strong="text-xl text-accent">高维KLPT(2025年)</strong>： Wouter Castryck, Thomas Decru, Peter Kutas, Abel Laval, Christophe Petit  and Yan Bo Ti 提出了二维的KLPT算法, 通过计算高维上的矩阵得到寻找等价理想的办法.
+    <p class="mt-2">
+      <a href="KLPT.pdf" class="text-primary hover:underline inline-flex items-center">
+        (KLPT\\^2\\):Algebraic Path-finding in Dimension Two and Applications
+      </a>
+    </p>
+  `,
+
+   'graph-title':'Abel簇同源图',
+  'graph1': `
+    <strong="text-xl text-accent">二维的Richelot 同源图(2020年)</strong>： Toshiyuki. Katsura and Katsuyuki. Takashima 给出了二维的Richelot 同源图, 通过约化自同构群是否含有长二阶元判断(2,2)-同源的像曲线是椭圆曲线的乘积还是超椭圆曲线的雅可比簇, 并给出了其相应的个数.
+    <p class="mt-2">
+      <a href="Richelot.pdf" class="text-primary hover:underline inline-flex items-center">
+        Counting Richelot Isogenies Between Superspecial Abelian Surfaces
+      </a>
+    </p>
+  `,
+
+  'graph2': `
+    <strong="text-xl text-accent">高维同源图(2021年)</strong>： Bruce. W. Joran and Yevgeny Zaytman 给出了高维同源图的定义, 通过强逼近的方法证明高维同源图是连通的, 但并不一定是Ramanujan的.
+    <p class="mt-2">
+      <a href="Richelot1.pdf" class="text-primary hover:underline inline-flex items-center">
+        Isogeny Graphs of Superspecial Abelian Varieties and Brandt Matrices
+      </a>
+    </p>
+  `,
+
+  'graph3': `
+    <strong="text-xl text-accent">Richelot 同源图的具体分类 （2021年）</strong>： Enric Florit and Benjamin Smith 提出了通过自同构群在(2, 2)-同源的核的作用划分不同的(2, 2)-同源得到的像曲线的类型
+    <p class="mt-2">
+      <a href="FS1.pdf" class="text-primary hover:underline inline-flex items-center">
+        Automorphisms and Isogeny Graphs of Abelian Varieties, with Applications to the Superspecial Richelot Isogeny Graph
+      </a>
+    </p>
+    <p class="mt-2">
+      <a href="FS2.pdf" class="text-primary hover:underline inline-flex items-center">
+        An Atlas of the Richelot Isogeny Graph
+      </a>
+    </p>
+  `,
+
+  'graph4': `
+    <strong="text-xl text-accent">高维同源图的刻画（2025年）</strong>：Zheng Xu, Yi Ouyang and Zijian Zhou 给出了高维同源图的刻画, 对有一个定义在\\(\\mathbb{F}_p\\)上的超奇异椭圆曲线乘积类型的Abel簇给出了环路和邻边的个数.
+    <p class="mt-2">
+      <a href="Xu1.pdf" class="text-primary hover:underline inline-flex items-center">
+        Neighborhood of Vertices in the Isogeny Graph of Principally Polarized Superspecial Abelian Surfaces
+      </a>
+    </p>
+  `,
+
+
+
+
+                'footer-title': '同源密码发展介绍',
+                'footer-desc': '本页面介绍了超奇异椭圆曲线同源在密码学中设计，如密钥交换，签名，加密等，旨在为相关领域的研究人员提供参考。',
+                'copyright': '版权所有 &copy; 2025 困难密码发展介绍'
+            },
+            'en': {
+                'title': 'Abelian Varieties',
+                'intro-title': 'Abelian Varieties',
+                'intro-content': '<div class="mb-6">  Recently, the focus of research in isogeny-based cryptography has largely moved to abelian varieties, and techniques related to Abelian varieties have become a hot issue in isogeny-based cryptography.</div>', 
+                'high-title': 'High-dimensional Isogeny-based Cryptography',
+'high1-item': `
+    <strong="text-xl text-accent">CDS-Hash Function (2020)</strong>: Wouter Castryck, Thomas Decru, and Benjamin Smith proposed a new hash function constructed using two-dimensional Abelian varieties.
+    <p class="mt-2">
+      <a href="g2.pdf" class="text-primary hover:underline inline-flex items-center">
+        Hash Functions From Superspecial Genus-2 Curves Using Richelot Isogenies
+      </a>
+    </p>
+  `,
+
+  'high2-item': `
+    <strong="text-xl text-accent">Two-dimensional SIDH (2019)</strong>: E. V. Flynn and YanBo Ti proposed two-dimensional SIDH.
+    <p class="mt-2">
+      <a href="g1.pdf" class="text-primary hover:underline inline-flex items-center">
+        Genus Two Isogeny Cryptography
+      </a>
+    </p>
+  `,
+
+  'high3-item': `
+    <strong="text-xl text-accent">MIKE (2025)</strong>: Damien Robert derived new abelian varieties by leveraging the action of finitely presented torsion-free modules (rank 2) on supersingular elliptic curves. This module-based action resists Kuperberg's quantum attacks and eliminates the need to transmit image points. Based on this, he constructed the MIKE key exchange protocol.
+    <p class="mt-2">
+      <a href="ModuleAction.pdf" class="text-primary hover:underline inline-flex items-center">
+        The Module Action For Isogeny Based Cryptography
+      </a>
+    </p>
+  `,
+
+   'abel-title':'Mathematical Problems and Algorithms Related to Cryptography on Abelian Varieties',
+    'abel1-item': ` 
+   <strong class="text-xl text-accent">Determine Whether the Image Curve of a High-dimensional Isogeny is a Product of Elliptic Curves(2024)</strong>
+                    <p> Maria Corte-Real Santos, Craig Costello and Sam Frengley presented an algorithm for determining whether a high - dimensional isogeny image curve is a product of elliptic curves or the Jacobian of a hyperelliptic curve.
+  </p>
+                    <p class="mt-2">
+                        <a href="detection.pdf" class="text-primary hover:underline inline-flex items-center">
+                            <i class="fa fa-file-pdf-o mr-2"></i>
+                           An Algorithm for Efficient Detection
+                    of (N,N)-Splittings and Its Application
+                    to the Isogeny Problem in Dimension 2
+                        </a>
+                    </p>
+                    `,
+          'abel2-item': `       
+                    <strong class="text-xl text-accent"> KLPT\\(^2\\) (2025)</strong>
+                    <p> Wouter Castryck, Thomas Decru, Peter Kutas, Abel Laval, Christophe Petit, and Yan Bo Ti proposed a two-dimensional KLPT algorithm, which obtains a method for finding equivalent ideals by computing matrices in high-dimension.
+  </p>
+                    
+                    <p class="mt-2">
+                        <a href="KLPT.pdf" class="text-primary hover:underline inline-flex items-center">
+                            <i class="fa fa-file-pdf-o mr-2"></i>
+                          \\(KLPT^2\\):Algebraic Path-finding in Dimension Two and Applications                  
+                        </a>
+                    </p>
+  `,
+  'graph-title':'Isogeny Graph of Abelian Varieties',
+  'graph1': `
+    <strong="text-xl text-accent">Richelot Isogeny Graph (2020)</strong>: Toshiyuki Katsura and Katsuyuki Takashima determined whether the image curve of a (2,2)-isogeny was a product of elliptic curves or a Jacobian by checking the reduced automorphism group.
+    <p class="mt-2">
+      <a href="Richelot.pdf" class="text-primary hover:underline inline-flex items-center">
+        Counting Richelot Isogenies Between Superspecial Abelian Surfaces
+      </a>
+    </p>
+  `,
+
+  'graph2': `
+    <strong="text-xl text-accent">High-dimensional Isogeny Graph (2021)</strong>: Bruce W. Joran and Yevgeny Zaytman defined high-dimensional isogeny graphs and proved their connectivity by strong approximation.
+    <p class="mt-2">
+      <a href="Richelot1.pdf" class="text-primary hover:underline inline-flex items-center">
+        Isogeny Graphs of Superspecial Abelian Varieties and Brandt Matrices
+      </a>
+    </p>
+  `,
+
+  'graph3': `
+    <strong="text-xl text-accent">Classification of Richelot Isogeny Graphs (2021)</strong>: Enric Florit and Benjamin Smith classified image curves from (2,2)-isogenies via automorphism group actions.
+    <p class="mt-2">
+      <a href="FS1.pdf" class="text-primary hover:underline inline-flex items-center">
+        Automorphisms and Isogeny Graphs of Abelian Varieties
+      </a>
+    </p>
+    <p class="mt-2">
+      <a href="FS2.pdf" class="text-primary hover:underline inline-flex items-center">
+        An Atlas of the Richelot Isogeny Graph
+      </a>
+    </p>
+  `,
+
+  'graph4': `
+  <strong class="text-xl text-accent">Lopps and Neighborhoods of High-Dimensional Isogeny Graphs (2025)</strong>
+                    <p>Zheng Xu, Yi Ouyang, and Zijian Zhou gave the number of loops and adjacent edges for abelian varieties of the product type of supersingular elliptic curves, one of which is defined over \\(\\mathbb{F}_p\\).</p>
+                    <p class="mt-2">
+                        <a href="Xu1.pdf" class="text-primary hover:underline inline-flex items-center">
+                            <i class="fa fa-file-pdf-o mr-2"></i>
+                           Neighborhood of Vertices in the Isogeny Graph of Principally Polarized Superspecial Abelian Surfaces
+                        </a> 
+                    </p>
+                     `,
+
+                'footer-title': 'Introduction to Isogeny-Based Cryptography',
+                'footer-desc': 'This page introduces the application of supersingular elliptic curve isogenies in cryptography, such as key exchange, digital signatures, encryption, etc., aiming to provide references for researchers in related fields.',
+                'copyright': 'Copyright &copy; 2025 Introduction to Isogeny-Based Cryptography'
+            }
+        };
+
+        // 语言切换逻辑
+        document.addEventListener('DOMContentLoaded', function() {
+            const langButton = document.getElementById('langButton');
+            const langText = document.getElementById('langText');
+            let currentLang = 'en'; // 默认显示英文
+            
+            // 初始应用英文翻译
+            applyTranslation('en');
+            
+            langButton.addEventListener('click', function() {
+                // 切换语言
+                currentLang = currentLang === 'en' ? 'zh-CN' : 'en';
+                
+                // 更新按钮文本
+                langText.textContent = currentLang === 'en' ? '中文' : 'English';
+                
+                // 应用翻译
+                applyTranslation(currentLang);
+                
+                // 更新HTML语言属性
+                document.documentElement.lang = currentLang;
+            });
+            
+            function applyTranslation(lang) {
+                // 获取所有需要翻译的元素
+                const elements = document.querySelectorAll('[data-lang]');
+                
+                // 应用淡入淡出效果
+                elements.forEach(element => {
+                    element.style.opacity = '0';
+                    element.style.transform = 'translateY(10px)';
+                });
+                
+                // 延迟应用翻译，等待动画效果
+                setTimeout(() => {
+                    elements.forEach(element => {
+                        const key = element.getAttribute('data-lang');
+                        if (translations[lang] && translations[lang][key]) {
+                            // 处理HTML内容
+                            element.innerHTML = translations[lang][key];
+                        }
+                        // 重新渲染MathJax公式
+                        MathJax.typesetPromise([element]).catch(err => console.error('MathJax error:', err));
+                    });
+                    
+                    // 恢复元素可见性
+                    elements.forEach(element => {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    });
+                }, 300);
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']], // 仅使用\( \)格式
+                displayMath: [['$$', '$$']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>徐铮 (Zheng Xu) - 个人主页 | 同源密码与计算数论</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            gap: 20px;
+            background-color: #e0f2ff;
+            margin: 20px;
+        }
+
+        .left-column {
+            width: 300px;
+            text-align: center;
+        }
+
+        .left-column img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+        }
+
+        .right-column {
+            flex: 1;
+        }
+
+        .lang-switch {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        .lang-switch:hover {
+            background-color: #45a049;
+        }
+
+        .bg-yellow-200 {
+            background-color: #fef3c7;
+        }
+        
+        .p-6 {
+            padding: 1.5rem;
+        }
+        
+        .rounded-md {
+            border-radius: 0.375rem;
+        }
+        
+        .shadow-md {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .mb-8 {
+            margin-bottom: 2rem;
+        }
+        
+        ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+        
+        a {
+            color: #1e40af;
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body class="bg-yellow-200 p-6 rounded-md shadow-md mb-8">
+    <button id="langButton" class="lang-switch">中文</button>
+    
+    <div class="left-column">
+        <h2 data-lang="name">Zheng Xu</h2>
+        <p data-lang="location">Anhui</p>
+        <p data-lang="email">xuzheng1@mail.ustc.edu.cn</p>
+        <p><a href="https://zhengxuisogeny.github.io/ZhengXu.github.io/" data-lang="github">Github</a></p>
+        <p><a href="https://scholar.google.com/citations?user=7AQCyUgAAAAJ&hl=en" data-lang="scholar">Google Scholar</a></p>
+        <p><a href="index/hard.html" data-lang="hard">Isogeny Hard Problems</a></p>
+        <p><a href="index/paper3.html" data-lang="paper1">SIDH</a></p>
+        <p><a href="index/paper1.html" data-lang="paper1">CSIDH</a></p>
+        <p><a href="index/paper2.html" data-lang="paper1">SQIsign</a></p>
+        <p><a href="index/Abel簇.html" data-lang="abel">Abelian Varietiesl</a></p>
+        <p><a href="index/IsogenyClub.html" data-lang="club">Isogeny Club</a></p>
+    </div>
+    
+    <div class="right-column"> 
+        <h2 data-lang="work-experience">Experience</h2>
+        <ul>
+            <li><p data-lang="date1">Oct 2024-Present</p>
+                <p data-lang="job1-institution">Hefei National Laboratory, University of Science and Technology of China, Quantum Computing Department</p>
+                <p data-lang="job1-position">Junior Researcher</p>
+            </li>
+            <li><p data-lang="date2">Sep 2023-Sep 2024</p>
+                <p data-lang="job2-institution">Hefei National Laboratory, University of Science and Technology of China, Quantum Computing Department</p>
+                <p data-lang="job2-position">Post-doctor, Advisor: Prof. Yi Ouyang</p>
+            </li>
+            <li><p data-lang="date3">Sep 2021-Aug 2023</p>
+                <p data-lang="job3-institution">BIMSA, Yau Mathematical Sciences Center, Tsinghua University</p>
+                <p data-lang="job3-position">Post-doctor, Advisor: Prof. Jintai Ding</p>
+            </li>
+        </ul>
+        
+        <h2 data-lang="education">Education</h2>
+        <ul>
+            <li> <p data-lang="date4">Sep 2016-Jun 2021</p> 
+                <p data-lang="edu1-institution">University of Science and Technology of China, School of Mathematical Sciences</p>
+                <p data-lang="edu1-degree">Ph.D. in Mathematics, Advisor: Prof. Yi Ouyang</p>
+            </li>
+            <li> <p data-lang="date5">Sep 2012-Jun 2016</p> 
+                <p data-lang="edu2-institution">Shandong University, School of Mathematics</p>
+                <p data-lang="edu2-degree">B.S. in Mathematics</p>
+            </li>
+        </ul>
+
+        <h2 data-lang="research">Research Interests</h2>
+        <ul>
+            <li data-lang="research1-title">Computational Number Theory</li>
+            <p data-lang="research1-content1">1. Structure of isogeny graphs, computating isogeny and endomorphism ring problems</p>
+            <p data-lang="research1-content2">2. Generalizations to abelian varieties over finite fields</p>
+            <li data-lang="research2-title">Cryptography</li>
+            <p data-lang="research2-content1">1. Isogeny-based post-quantum signatures: Design, optimization and analysis of SQIsign series signatures.
+            </p>
+            <p data-lang="research2-content2">2. Isogeny-based post-quantum key exchange: Design, optimization and analysis of module action MIKE2.</p>
+        </ul>
+ 
+        <h2 data-lang="publications">Publications</h2>
+        <h3 data-lang="published">Published or Accepted Papers</h3>
+        <ul>
+            <p data-lang="pub6">Zheng Xu, Kaizhan Lin\\(^∗\\), Chang-An Zhao, Yi Ouyang, <a href= "https://eprint.iacr.org/2025/920"><em>SQIsign2D\\(^2\\): New SQIsign2D Variant by Leveraging Power Smooth Isogenies in Dimension One</em></a>, accepted for publication in Asiacrypt 2025 </p> 
+            <p data-lang="pub5">Zheng Xu, Yi Ouyang∗, Zijian Zhou, <a href= "https://www.sciencedirect.com/science/article/pii/S1071579725000097"><em>Neighborhood of two vertices in the isogeny graph of principally polarized superspecial abelian surfaces</em></a>, Finite Fields and Their Applications 103, 102579 (2025) </p>
+            <p data-lang="pub4">Kaizhan Lin, Weize Wang, Zheng Xu∗, Changan Zhao, <a href="https://ieeexplore.ieee.org/document/10586884"><em>A faster software implementation of SQISign</em></a>, IEEE Transactions on Information Theory Volume 70, Issue 9 (2024) (Corresponding Author)</p>
+            <p data-lang="pub3">Songsong Li, Yi Ouyang∗, Zheng Xu, <a href= "https://www.sciencedirect.com/science/article/pii/S1071579719301224"><em>Endomorphism rings of supersingular elliptic curves over Fp</em></a>,  Finite Fields and Their Applications 62, 101619 (2020)</p>
+            <p data-lang="pub2">Songsong Li, Yi Ouyang, Zheng Xu∗, <a href= "https://www.sciencedirect.com/science/article/pii/S1071579719301030"><em>Neighborhood of the supersingular elliptic curve isogeny graph at j= 0 and 1728</em></a>, Finite Fields and Their Applications 61, 101600 (2020) (Corresponding Author)</p>
+            <p data-lang="pub1">Yi Ouyang, Zheng Xu∗, <a href= "https://www.sciencedirect.com/science/article/pii/S1071579719300383"><em>Loops of isogeny graphs of supersingular elliptic curves at j = 0</em></a>,  Finite Fields and Their Applications 58, 174-176 (2019) (Corresponding Author)</p>
+        </ul>
+        
+        <h3 data-lang="preprint">Preprints</h3>
+        <ul>
+            
+        </ul> 
+
+        <h3 data-lang="thesis">Ph.D. Thesis</h2>
+        <ul>
+            <p data-lang="thesis1"> <a href="index/thesis.pdf">Isogeny Graph And Its Application In Cryptography </a> </p>
+            </ul>
+        <h2 data-lang="projects">Lead Projects</h2>
+        <ul>
+            <li>
+                <p data-lang="project1-name">Project Title: Research on Mathematical Theories and Algorithms Related to Post-Quantum Cryptography 'Project Title: The Mathematical Theory of Isogeny-Based Post Quantum Cryptography (NSFC)'</p>
+                <p data-lang="project1-time">Project Duration: 2025 - 2028</p>
+            </li>
+        </ul>
+        <h2 data-lang="projects">Research Projects</h2>
+        <ul>
+            <li>
+                <p data-lang="project1-name">Project Title: Research on Mathematical Theories and Algorithms Related to Post-Quantum Cryptography (Guiding Project of Major Projects on Quantum Communication and Quantum Computers in Anhui Province)</p>
+                <p data-lang="project1-time">Project Duration: 2018 - 2022</p>
+            </li>
+            <li>
+                <p data-lang="project2-name">Project Title: Theoretical and Applied Research on Quantum Algorithms and Post-Quantum Cryptographic Algorithms (Major Project on Quantum Communication and Quantum Computers)</p>
+                <p data-lang="project2-time">Project Duration: 2021 - 2026</p>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        // 语言数据对象
+        const translations = {
+            'en': {
+                'name': 'Zheng Xu',
+                'location': 'Anhui, China',
+                'email': 'xuzheng1@mail.ustc.edu.cn',
+                'github': 'Github',
+                'scholar': 'Google Scholar',
+                'hard': 'Isogeny Hard Problems',
+                'paper': 'Isogeny-Based Cryptography',
+                'abel': 'Abelian Varieties',
+                'club': 'Isogeny Club',
+                'work-experience': 'Experience',
+                'date1':'Oct 2024-Present', 
+                'job1-institution': 'Hefei National Laboratory, University of Science and Technology of China, Quantum Computing Department',
+                'job1-position': 'Junior Researcher',
+                'date2':'Sep 2023-Sep 2024',  
+                'job2-institution': 'Hefei National Laboratory, University of Science and Technology of China, Quantum Computing  Department',
+                'job2-position': 'Post-doctor, Advisor: Prof. Yi Ouyang',
+                'date3':'Sep 2021-Aug 2023', 
+                'job3-institution': 'BIMSA, Yau Mathematical Sciences Center, Tsinghua University',
+                'job3-position': 'Post-doctor, Advisor: Prof. Jintai Ding',
+                'education': 'Education',
+                'date4':'Sep 2016-Jun 2021',
+                'edu1-institution': 'University of Science and Technology of China, School of Mathematical Sciences',
+                'edu1-degree': 'Ph.D. in Mathematics, Advisor: Prof. Yi Ouyang',
+                'date5':'Sep 2012-Jun 2016', 
+                'edu2-institution': 'Shandong University, School of Mathematics',
+                'edu2-degree': 'B.S. in Mathematics',
+                'research': 'Research Interests',
+                'research1-title': 'Computational Number Theory',
+                'research1-content1': '1. Structure of isogeny graphs, computating isogeny and endomorphism ring problems',
+                'research1-content2': '2. Generalizations to abelian varieties over finite fields', 
+                'research2-title': 'Cryptography', 
+                'research2-content1': '1. Isogeny-based post-quantum signatures: Design, optimization and analysis of SQIsign series signatures',
+                'research2-content2': '2. Isogeny-based post-quantum key exchange: Design, optimization and analysis of module action MIKE',
+                'publications': 'Publications (Corresponding Author *)',
+                'published': 'Published or Accepted Papers',
+                'pub6':'Zheng Xu, Kaizhan Lin\\(^∗\\), Chang-An Zhao, Yi Ouyang, <a href= "https://eprint.iacr.org/2025/920"><em>SQIsign2D\\(^2\\): New SQIsign2D Variant by Leveraging Power Smooth Isogenies in Dimension One</em></a>, accepted for publication in Asiacrypt 2025',
+                'pub5': 'Zheng Xu, Yi Ouyang\\(^∗\\), Zijian Zhou, <a href= "https://www.sciencedirect.com/science/article/pii/S1071579725000097"><em>Neighborhood of vertices in the isogeny graph of principally polarized superspecial abelian surfaces</em></a>, Finite Fields and Their Applications 103, 102579 (2025) ',
+                'pub4': 'Kaizhan Lin, Weize Wang, Zheng Xu\\(^∗\\), Changan Zhao, <a href="https://ieeexplore.ieee.org/document/10586884"><em>A faster software implementation of SQISign</em></a>, IEEE Transactions on Information Theory Volume 70, Issue 9 (2024)',
+                'pub3': 'Songsong Li, Yi Ouyang\\(^∗\\), Zheng Xu, <a href= "https://www.sciencedirect.com/science/article/pii/S1071579719301224"><em>Endomorphism rings of supersingular elliptic curves over \\(\\mathbb{F}_p\\)</em></a>,  Finite Fields and Their Applications 62, 101619 (2020)',
+                'pub2': 'Songsong Li, Yi Ouyang, Zheng Xu\\(^∗\\), <a href= "https://www.sciencedirect.com/science/article/pii/S1071579719301030"><em>Neighborhood of the supersingular elliptic curve isogeny graph at j= 0 and 1728</em></a>, Finite Fields and Their Applications 61, 101600 (2020)',
+                'pub1': 'Yi Ouyang, Zheng Xu\\(^∗\\), <a href= "https://www.sciencedirect.com/science/article/pii/S1071579719300383"><em>Loops of isogeny graphs of supersingular elliptic curves at j = 0</em></a>,  Finite Fields and Their Applications 58, 174-176 (2019)',
+                'preprint': 'Preprints',
+                'thesis':'Ph.D. Thesis',
+                'thesis1':'<a href="index/thesis.pdf">Isogeny Graph And Its Application In Cryptography</a>', 
+                'projects': 'Lead Projects',
+                'project1-name': 'Project Title: The Mathematical Theory of Isogeny-Based Post Quantum Cryptography (NSFC)',
+                'project1-time': 'Project Duration: 2025 - 2028', 
+                'projects': 'Research Projects', 
+                'project1-name': 'Project Title: Research on Mathematical Theories and Algorithms Related to Post-Quantum Cryptography (Guiding Project of Major Projects on Quantum Communication and Quantum Computers in Anhui Province)',
+                'project1-time': 'Project Duration: 2018 - 2022',
+                'project2-name': 'Project Title: Theoretical and Applied Research on Quantum Algorithms and Post-Quantum Cryptographic Algorithms (Major Project on Quantum Communication and Quantum Computers)',
+                'project2-time': 'Project Duration: 2021 - 2026'
+            },
+            'zh-CN': {
+                'name': '徐铮',
+                'location': '安徽',
+                'email': 'xuzheng1@mail.ustc.edu.cn',
+                'github': 'Github',
+                'scholar': '谷歌学术',
+                'hard': '同源困难问题',
+                'paper': '同源密码发展',
+                'abel': 'Abel簇',
+                'club': '同源密码讨论组',
+                'work-experience': '工作经历',
+                'date1':'2024年10月-至今', 
+                'job1-institution': '合肥国家实验室,中国科学技术大学, 量子计算部',
+                'job1-position': '初级研究员',
+                'date2':'2023年9月-2024年9月', 
+                'job2-institution': '合肥国家实验室,中国科学技术大学, 量子计算部',
+                'job2-position': '博士后, 合作导师: 欧阳毅教授',
+                'date3':'2021年9月-2023年8月',
+                'job3-institution': '北京雁栖湖应用数学研究院, 清华大学丘成桐数学中心',
+                'job3-position': '博士后, 合作导师: 丁津泰教授',
+                'education': '教育经历',
+                'date4':'2016年9月-2021年6月',
+                'edu1-institution': '中国科学技术大学, 数学科学学院',
+                'edu1-degree': '数学专业, 博士, 导师: 欧阳毅教授',
+                'date5':'2012年9月-2016年6月',
+                'edu2-institution': '山东大学, 数学学院',
+                'edu2-degree': '数学专业, 学士',
+                'research': '研究方向',
+                'research1-title': '计算数论',
+                'research1-content1': '1. 同源图的结构, 计算同源和自同态环问题',
+                'research1-content2': '2. 在有限域上的Abel簇的推广',
+                'research2-title': '密码学',
+                'research2-content1': '1.基于同源的后量子签名:SQIsign系列签名的设计, 优化分析',
+                'research2-content2': '2.基于同源的后量子密钥交换:模作用MIKE的设计, 优化分析',
+                'publications': '论文 (*为通讯作者)',
+                'published': '已发表或接收的论文',
+                'pub6': '徐铮, 林楷展\\(^∗\\), 赵昌安, 欧阳毅, <a href= "https://eprint.iacr.org/2025/920"><em>SQIsign2D\\(^2\\): New SQIsign2D Variant by Leveraging Power Smooth Isogenies in Dimension One</em></a>, accepted for publication in Asiacrypt 2025',
+                'pub5': '徐铮, 欧阳毅\\(^∗\\), 周子健, <a href= "https://www.sciencedirect.com/science/article/pii/S1071579725000097"><em>Neighborhood of vertices in the isogeny graph of principally polarized superspecial abelian surfaces</em></a>, Finite Fields and Their Applications 103, 102579 (2025) ',
+                'pub4': '林楷展, 王维泽, 徐铮\\(^∗\\), 赵昌安, <a href="https://ieeexplore.ieee.org/document/10586884"><em>A faster software implementation of SQISign</em></a>, IEEE Transactions on Information Theory Volume 70, Issue 9 (2024) ',
+                'pub3': '李宋宋, 欧阳毅\\(^∗\\), 徐铮, <a href= "https://www.sciencedirect.com/science/article/pii/S1071579719301224"><em>Endomorphism rings of supersingular elliptic curves over \\(\\mathbb{F}_p\\)</em></a>,  Finite Fields and Their Applications 62, 101619 (2020)',
+                'pub2': '李宋宋, 欧阳毅, 徐铮\\(^∗\\), <a href= "https://www.sciencedirect.com/science/article/pii/S1071579719301030"><em>Neighborhood of the supersingular elliptic curve isogeny graph at j= 0 and 1728</em></a>, Finite Fields and Their Applications 61, 101600 (2020) ',
+                'pub1': '欧阳毅, 徐铮\\(^∗\\), <a href= "https://www.sciencedirect.com/science/article/pii/S1071579719300383"><em>Loops of isogeny graphs of supersingular elliptic curves at j = 0</em></a>,  Finite Fields and Their Applications 58, 174-176 (2019) ',
+                'preprint': '预印本',
+                'thesis':'博士学位论文',
+                'thesis1':'<a href="index/thesis.pdf">同源图及其在密码学上的应用 </a>', 
+                'projects': '主持项目',
+                'project1-name': '项目名称:基于同源的后量子密码的数学理论(国家自然科学基金青C项目)',
+                'project1-time': '项目时间:2026 - 2028',
+                'projects': '参与项目',
+                'project1-name': '项目名称:后量子密码相关数学理论和算法研究(安徽省量子通信与量子计算机重大项目引导性项目)',
+                'project1-time': '项目时间:2018 - 2022',
+                'project2-name': '项目名称:量子算法和后量子密码算法的理论和应用研究(量子通信与量子计算机重大项目)',
+                'project2-time': '项目时间:2021 - 2026'
+            }
+        };
+         
+     document.addEventListener('DOMContentLoaded', function() {
+    const langButton = document.getElementById('langButton'); // 正确获取按钮元素
+    let currentLang = 'en'; // 默认显示英文
+
+    // 初始应用英文翻译
+    applyTranslation('en');
+
+    langButton.addEventListener('click', function() {
+        // 切换语言
+        currentLang = currentLang === 'en' ? 'zh-CN' : 'en';
+
+        // 更新按钮文本（直接使用langButton）
+        langButton.textContent = currentLang === 'en' ? '中文' : 'English';
+
+        // 应用翻译
+        applyTranslation(currentLang);
+
+        // 更新HTML语言属性
+        document.documentElement.lang = currentLang;
+    });
+
+    function applyTranslation(lang) {
+        const elements = document.querySelectorAll('[data-lang]');
+        
+        // 可选：添加淡入淡出动画（如果需要）
+        elements.forEach(element => {
+            element.style.transition = 'opacity 0.3s, transform 0.3s';
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(10px)';
+        });
+
+        setTimeout(() => {
+            elements.forEach(element => {
+                const key = element.getAttribute('data-lang');
+                if (translations[lang] && translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+                // 重新渲染MathJax公式
+                MathJax.typesetPromise([element]).catch(err => console.error('MathJax error:', err));
+            });
+
+            // 恢复元素显示
+            elements.forEach(element => {
+                element.style.opacity = '1';
+                element.style.transform = 'translateY(0)';
+            });
+        }, 300);
+    }
+});
+    </script>
+</body>
+
+</html>
